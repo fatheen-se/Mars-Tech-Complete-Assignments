@@ -97,7 +97,7 @@
         else
         {
             $Fullname = test_input($_POST["Fullname"]);
-            if(!preg_match("/^[a-zA-Z-' ]*$/", $Fullname))
+            if(!preg_match("/^[a-zA-Z' .-]*$/", $Fullname))
             {
                 $FullnameErr = "Only letters and white space allowed";
             }
