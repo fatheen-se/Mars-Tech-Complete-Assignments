@@ -101,7 +101,7 @@ function test_input($data) {
         <span class="error"><?php echo $errors["AccountNumber"] ?? ""; ?></span>
     </div>
     <div class="row">
-        <label>Connection Type:</label>
+        <label>Type:</label>
         <div class="chk">
             <label style="font-weight:normal;"><input type="radio" name="Fiber" value="4G" <?php if ($Fiber === "4G") echo "checked"; ?>> 4G</label>
             <label style="font-weight:normal; margin-left:10px;"><input type="radio" name="Fiber" value="Fibre" <?php if ($Fiber === "Fibre") echo "checked"; ?>> Fibre</label>
