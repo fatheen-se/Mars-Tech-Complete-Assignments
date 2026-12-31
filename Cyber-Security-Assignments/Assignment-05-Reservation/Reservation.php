@@ -11,7 +11,7 @@
         h2 { color: #333; margin: 20px 0 10px; font-size: 18px; }
         .row { margin-bottom: 18px; }
         .row label { display: inline-block; width: 160px; font-weight: bold; vertical-align: top; }
-        .row select, .row input[type="text"], .row input[type="number"] { padding: 6px; border: 2px solid #ddd; border-radius: 5px; font-size: 15px; width: 220px; }
+        .row select, .row input[type="text"], .row input[type="number"], .row input[type="date"] { padding: 6px; border: 2px solid #ddd; border-radius: 5px; font-size: 15px; width: 220px; }
         .row input:focus, .row select:focus { border-color: #3498db; outline: none; }
         .error { color: #e74c3c; font-size: 13px; margin-left: 8px; }
         .btns { text-align: center; margin-top: 20px; }
@@ -62,10 +62,17 @@ $activities = [
 ];
 
 $errors = [];
-$Hotel = $RoomType = $Days = $Board = "";
+$CustomerName = $Hotel = $RoomType = $CheckIn = $CheckOut = $Board = "";
 $ActHours = [];
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $CustomerName = test_input($_POST["CustomerName"] ?? "");
+    if ($CustomerName === "") {
+        $errors["CustomerName"] = "Customer name is required";
+    } elseif (!preg_match("/^[a-zA-Z .'-]+$/", $CustomerName)) {
+        $errors["CustomerName"] = "Customer name must contain letters only";
+    }
+
     $Hotel = test_input($_POST["Hotel"] ?? "");
     if ($Hotel === "" || !isset($hotels[$Hotel])) {
         $errors["Hotel"] = "Please select a hotel";
@@ -78,11 +85,37 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $errors["RoomType"] = "Invalid room type for this hotel";
     }
 
-    $Days = test_input($_POST["Days"] ?? "");
-    if ($Days === "") {
-        $errors["Days"] = "Number of days is required";
-    } elseif (!ctype_digit($Days) || (int)$Days <= 0) {
-        $errors["Days"] = "Days must be a positive number";
+    $CheckIn = test_input($_POST["CheckIn"] ?? "");
+    $CheckOut = test_input($_POST["CheckOut"] ?? "");
+    $checkInDate = null;
+    $checkOutDate = null;
+    if ($CheckIn === "") {
+        $errors["CheckIn"] = "Check-in date is required";
+    } else {
+        $checkInDate = DateTime::createFromFormat("Y-m-d", $CheckIn);
+        if (!$checkInDate || $checkInDate->format("Y-m-d") !== $CheckIn) {
+            $errors["CheckIn"] = "Invalid check-in date";
+        }
+    }
+    if ($CheckOut === "") {
+        $errors["CheckOut"] = "Check-out date is required";
+    } else {
+        $checkOutDate = DateTime::createFromFormat("Y-m-d", $CheckOut);
+        if (!$checkOutDate || $checkOutDate->format("Y-m-d") !== $CheckOut) {
+            $errors["CheckOut"] = "Invalid check-out date";
+        }
+    }
+    $Days = 0;
+    if (empty($errors["CheckIn"]) && empty($errors["CheckOut"]) && $checkInDate && $checkOutDate) {
+        if ($checkOutDate <= $checkInDate) {
+            $errors["CheckOut"] = "Check-out must be after check-in";
+        } else {
+            $diff = $checkInDate->diff($checkOutDate);
+            $Days = (int)$diff->days;
+            if ($Days <= 0) {
+                $errors["CheckOut"] = "Stay must be at least 1 day";
+            }
+        }
     }
 
     $Board = test_input($_POST["Board"] ?? "");
@@ -103,8 +136,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
     if (empty($errors)) {
+        $_SESSION["CustomerName"] = $CustomerName;
         $_SESSION["Hotel"] = $Hotel;
         $_SESSION["RoomType"] = $RoomType;
+        $_SESSION["CheckIn"] = $CheckIn;
+        $_SESSION["CheckOut"] = $CheckOut;
         $_SESSION["Days"] = $Days;
         $_SESSION["Board"] = $Board;
         $_SESSION["ActHours"] = $ActHours;
@@ -123,6 +159,11 @@ function test_input($data) {
 ?>
 <h1>Hotel Reservation</h1>
 <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
+    <div class="row">
+        <label>Customer Name:</label>
+        <input type="text" name="CustomerName" value="<?php echo $CustomerName; ?>">
+        <span class="error"><?php echo $errors["CustomerName"] ?? ""; ?></span>
+    </div>
     <div class="row">
         <label>Hotel Name:</label>
         <select name="Hotel">
@@ -146,9 +187,14 @@ function test_input($data) {
         <span class="error"><?php echo $errors["RoomType"] ?? ""; ?></span>
     </div>
     <div class="row">
-        <label>No. of Days:</label>
-        <input type="number" name="Days" min="1" value="<?php echo $Days; ?>">
-        <span class="error"><?php echo $errors["Days"] ?? ""; ?></span>
+        <label>Check-in Date:</label>
+        <input type="date" name="CheckIn" value="<?php echo $CheckIn; ?>">
+        <span class="error"><?php echo $errors["CheckIn"] ?? ""; ?></span>
+    </div>
+    <div class="row">
+        <label>Check-out Date:</label>
+        <input type="date" name="CheckOut" value="<?php echo $CheckOut; ?>">
+        <span class="error"><?php echo $errors["CheckOut"] ?? ""; ?></span>
     </div>
     <div class="row">
         <label>Board Basis:</label>

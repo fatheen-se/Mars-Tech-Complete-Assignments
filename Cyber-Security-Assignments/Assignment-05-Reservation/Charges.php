@@ -22,7 +22,7 @@
 <div class="wrap">
 <?php
 session_start();
-if (!isset($_SESSION["Hotel"], $_SESSION["RoomType"], $_SESSION["Days"], $_SESSION["Board"], $_SESSION["ActHours"])) {
+if (!isset($_SESSION["CustomerName"], $_SESSION["Hotel"], $_SESSION["RoomType"], $_SESSION["Days"], $_SESSION["Board"], $_SESSION["ActHours"])) {
     header("Location: Reservation.php");
     exit();
 }
@@ -57,6 +57,7 @@ $activities = [
     "Gym" => 850,
 ];
 
+$CustomerName = $_SESSION["CustomerName"];
 $Hotel = $_SESSION["Hotel"];
 $RoomType = $_SESSION["RoomType"];
 $Days = (int)$_SESSION["Days"];
@@ -82,6 +83,7 @@ $total = $roomCharges + $boardCharges + $activityCharges;
 ?>
 <h1>Reservation Charges</h1>
 <div class="info">
+    <p><b>Customer Name:</b> <?php echo $CustomerName; ?></p>
     <p><b>Hotel Name:</b> <?php echo $Hotel; ?></p>
     <p><b>Room Type:</b> <?php echo $RoomType; ?></p>
     <p><b>No. of Days:</b> <?php echo $Days; ?></p>
