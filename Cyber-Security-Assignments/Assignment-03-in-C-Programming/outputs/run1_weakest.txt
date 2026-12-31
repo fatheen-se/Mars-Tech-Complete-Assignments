@@ -1,0 +1,5 @@
+Password Strength Checker
+========================
+Enter a password: 
+Rank: 0 / 9
+Message: Weakest password

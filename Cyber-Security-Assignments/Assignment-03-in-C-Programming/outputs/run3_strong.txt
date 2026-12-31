@@ -1,0 +1,5 @@
+Password Strength Checker
+========================
+Enter a password: 
+Rank: 8 / 9
+Message: Strong password

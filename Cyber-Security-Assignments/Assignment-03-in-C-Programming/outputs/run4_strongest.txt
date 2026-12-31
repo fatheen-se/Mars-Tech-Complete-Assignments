@@ -1,0 +1,5 @@
+Password Strength Checker
+========================
+Enter a password: 
+Rank: 9 / 9
+Message: Strongest password
