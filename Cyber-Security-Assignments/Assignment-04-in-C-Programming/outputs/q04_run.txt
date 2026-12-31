@@ -1,0 +1,7 @@
+Reverse Square Reverse Number
+=============================
+Enter a number: 
+12 is a reverse square number.
+
+Reverse square numbers from 1 to 100:
+1 2 3 11 12 13 21 22 31 

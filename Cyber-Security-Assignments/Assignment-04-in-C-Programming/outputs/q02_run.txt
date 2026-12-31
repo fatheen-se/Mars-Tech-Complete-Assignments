@@ -1,0 +1,7 @@
+Digit Decomposer
+================
+Enter a number: 
+No. of 1s = 4
+No. of 10s = 3
+No. of 100s = 2
+No. of 1000s = 1
