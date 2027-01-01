@@ -908,3 +908,13 @@ figcaption {
         flex-direction: column;
     }
 }
+
+.img-missing {
+    padding: 2rem;
+    text-align: center;
+    background: #1e293b;
+    color: #f87171;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    border: 1px dashed #ef4444;
+}

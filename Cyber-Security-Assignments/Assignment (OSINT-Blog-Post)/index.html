@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base
+        href="https://raw.githubusercontent.com/fatheen-se/Mars-Tech-Complete-Assignments/main/Cyber-Security-Assignments/Assignment%20(OSINT-Blog-Post)/" />
     <title>Person of Interest Investigations Using OSINT & Maltego</title>
     <link rel="stylesheet" href="styles.css" />
 </head>
@@ -61,7 +63,8 @@
             <!-- Cover Banner & Hero Section -->
             <section class="hero" id="intro">
                 <div class="cover-banner">
-                    <img src="cover.jpg" alt="Person of Interest Investigations Using OSINT and Maltego" />
+                    <img src="cover.jpg" data-base="cover"
+                        alt="Person of Interest Investigations Using OSINT and Maltego" />
                 </div>
 
                 <div class="hero-tags mt-15">
@@ -178,7 +181,8 @@
                 </div>
 
                 <figure class="screenshot-box">
-                    <img src="step1-maltego.jpg" alt="Maltego Graph Desktop 4.11.1 Interface" />
+                    <img src="step1-maltego.jpg" data-base="step1-maltego"
+                        alt="Maltego Graph Desktop 4.11.1 Interface" />
                     <figcaption>Figure 1: Maltego Desktop 4.11.1 workspace and Entity Palette.</figcaption>
                 </figure>
             </section>
@@ -200,13 +204,15 @@
 
                             <div class="image-pair">
                                 <figure class="screenshot-box">
-                                    <img src="step2-domain-drag.jpg" alt="Drag Domain entity from Entity Palette" />
+                                    <img src="step2-domain-drag.jpg" data-base="step2-domain-drag"
+                                        alt="Drag Domain entity from Entity Palette" />
                                     <figcaption>Figure 2a: Selecting the Domain entity in Maltego Entity Palette.
                                     </figcaption>
                                 </figure>
 
                                 <figure class="screenshot-box">
-                                    <img src="step2-domain-canvas.jpg" alt="tryhackme.com Domain entity on canvas" />
+                                    <img src="step2-domain-canvas.jpg" data-base="step2-domain-canvas"
+                                        alt="tryhackme.com Domain entity on canvas" />
                                     <figcaption>Figure 2b: Domain entity <code>tryhackme.com</code> placed on the graph.
                                     </figcaption>
                                 </figure>
@@ -225,7 +231,8 @@
                             </p>
 
                             <figure class="screenshot-box">
-                                <img src="step3-transform-menu.jpg" alt="Run Transforms context menu in Maltego" />
+                                <img src="step3-transform-menu.jpg" data-base="step3-transform-menu"
+                                    alt="Run Transforms context menu in Maltego" />
                                 <figcaption>Figure 3: Running the <code>[Utilities] To DNS Name</code> transform.
                                 </figcaption>
                             </figure>
@@ -319,7 +326,8 @@
                 </p>
 
                 <figure class="screenshot-box graph-figure">
-                    <img src="graph-full.jpg" alt="Full Maltego Entity Relationship Graph for tryhackme.com" />
+                    <img src="graph-full.jpg" data-base="graph-full"
+                        alt="Full Maltego Entity Relationship Graph for tryhackme.com" />
                     <figcaption>Figure 4: Full Maltego graphical link analysis graph for <code>tryhackme.com</code> (50
                         entities, 50 links).</figcaption>
                 </figure>
@@ -331,7 +339,7 @@
                 <p class="subtitle">Total number of entities: 50 &nbsp;|&nbsp; Total number of links: 50</p>
 
                 <figure class="screenshot-box">
-                    <img src="top10-entities.jpg" alt="Maltego Top 10 Entities Report" />
+                    <img src="top10-entities.jpg" data-base="top10-entities" alt="Maltego Top 10 Entities Report" />
                     <figcaption>Figure 5: Top 10 Entities ranked by Incoming, Outgoing, and Total Links.</figcaption>
                 </figure>
 
@@ -581,9 +589,11 @@
                 <h2>3. Entity Details — IPv4 Address Hub</h2>
 
                 <figure class="screenshot-box">
-                    <img src="entity-details.jpg" alt="Maltego Entity Details for 104.20.29.66" />
+                    <img src="entity-details.jpg" data-base="entity-details"
+                        alt="Maltego Entity Details for 104.20.29.66" />
                     <figcaption>Figure 6: Entity details showing <code>104.20.29.66</code> incoming/outgoing links and
-                        <code>sales@tryhackme.com</code>.</figcaption>
+                        <code>sales@tryhackme.com</code>.
+                    </figcaption>
                 </figure>
 
                 <div class="detail-card mt-15">
@@ -656,7 +666,8 @@
                 <h2>2. Entities by Type</h2>
 
                 <figure class="screenshot-box">
-                    <img src="entities-by-type.jpg" alt="Maltego Entities by Type Report" />
+                    <img src="entities-by-type.jpg" data-base="entities-by-type"
+                        alt="Maltego Entities by Type Report" />
                     <figcaption>Figure 7: Entities categorized by type (DNS, Domains, Emails, IPv4, IPv6, URLs).
                     </figcaption>
                 </figure>
@@ -756,7 +767,8 @@
                 <p>Public search snippets linking Help Center articles and commercial contact emails:</p>
 
                 <figure class="screenshot-box">
-                    <img src="serp-results.jpg" alt="Search Engine Results for TryHackMe Help Center" />
+                    <img src="serp-results.jpg" data-base="serp-results"
+                        alt="Search Engine Results for TryHackMe Help Center" />
                     <figcaption>Figure 8: Search engine results linking <code>sales@tryhackme.com</code> with Help
                         Center articles.</figcaption>
                 </figure>
@@ -810,6 +822,8 @@
             </footer>
         </main>
     </div>
+
+    <script src="script.js"></script>
 </body>
 
 </html>
