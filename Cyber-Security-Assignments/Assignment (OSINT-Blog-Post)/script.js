@@ -1,4 +1,3 @@
-// Automatically tries .jpg, .png, .jpeg, .JPG, .PNG if the primary image extension 404s
 document.addEventListener("DOMContentLoaded", function () {
     const extensions = [".jpg", ".png", ".jpeg", ".JPG", ".PNG"];
 
