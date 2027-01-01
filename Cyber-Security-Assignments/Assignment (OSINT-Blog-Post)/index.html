@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>OSINT Documentation — Maltego & TryHackMe Investigation</title>
+    <title>Person of Interest Investigations Using OSINT & Maltego</title>
     <link rel="stylesheet" href="styles.css" />
 </head>
 
@@ -38,7 +38,7 @@
                 <a href="#examples">3. OSINT in Action</a>
 
                 <span class="nav-section">Hands-on Tutorial</span>
-                <a href="#maltego">4. Maltego Setup</a>
+                <a href="#maltego">4. Maltego Setup (Step 1)</a>
                 <a href="#steps">5. Step-by-Step Investigation</a>
                 <a href="#graph">6. Graphical Mapping</a>
 
@@ -58,9 +58,13 @@
 
         <!-- Main Content -->
         <main class="content">
-            <!-- Hero Section -->
+            <!-- Cover Banner & Hero Section -->
             <section class="hero" id="intro">
-                <div class="hero-tags">
+                <div class="cover-banner">
+                    <img src="cover.jpg" alt="Person of Interest Investigations Using OSINT and Maltego" />
+                </div>
+
+                <div class="hero-tags mt-15">
                     <span class="tag tag-cyan">Open-Source Intelligence</span>
                     <span class="tag tag-green">Link Analysis</span>
                     <span class="tag tag-amber">Digital Footprint</span>
@@ -147,11 +151,11 @@
                 </div>
             </section>
 
-            <!-- Maltego Overview -->
+            <!-- Maltego Overview & Step 1 -->
             <section class="section" id="maltego">
                 <div class="section-header">
                     <div>
-                        <span class="eyebrow">Tool Spotlight</span>
+                        <span class="eyebrow">Tools Used in OSINT</span>
                         <h2>1. Maltego — Graphical Link Analysis</h2>
                     </div>
                     <span class="version-badge">Desktop 4.11.1</span>
@@ -174,30 +178,12 @@
                 </div>
 
                 <figure class="screenshot-box">
-                    <img src="assets/maltego-ui.png" alt="Maltego Graph Desktop 4.11.1 Interface"
-                        onerror="this.style.display='none'" />
-                    <div class="fallback-ui">
-                        <div class="ui-bar">
-                            <span>Maltego Graph (Desktop) 4.11.1</span>
-                            <span class="ui-pill">New Graph (1)</span>
-                        </div>
-                        <div class="ui-body">
-                            <div class="ui-palette">
-                                <strong>Entity Palette</strong>
-                                <span>IPv4 Address</span>
-                                <span>Conversation (Email)</span>
-                                <span>Domain</span>
-                                <span>Email Address</span>
-                                <span>Bitcoin Address</span>
-                            </div>
-                            <div class="ui-canvas">Blank Investigation Canvas</div>
-                        </div>
-                    </div>
+                    <img src="step1-maltego.jpg" alt="Maltego Graph Desktop 4.11.1 Interface" />
                     <figcaption>Figure 1: Maltego Desktop 4.11.1 workspace and Entity Palette.</figcaption>
                 </figure>
             </section>
 
-            <!-- Step by Step -->
+            <!-- Step-by-Step Investigation -->
             <section class="section" id="steps">
                 <h2>Step-by-Step Guide: Mapping TryHackMe's Infrastructure</h2>
 
@@ -211,6 +197,20 @@
                                 Drag a <span class="entity-badge badge-domain">Domain</span> entity onto the canvas,
                                 double-click it, and enter <code>tryhackme.com</code>.
                             </p>
+
+                            <div class="image-pair">
+                                <figure class="screenshot-box">
+                                    <img src="step2-domain-drag.jpg" alt="Drag Domain entity from Entity Palette" />
+                                    <figcaption>Figure 2a: Selecting the Domain entity in Maltego Entity Palette.
+                                    </figcaption>
+                                </figure>
+
+                                <figure class="screenshot-box">
+                                    <img src="step2-domain-canvas.jpg" alt="tryhackme.com Domain entity on canvas" />
+                                    <figcaption>Figure 2b: Domain entity <code>tryhackme.com</code> placed on the graph.
+                                    </figcaption>
+                                </figure>
+                            </div>
                         </div>
                     </div>
 
@@ -223,6 +223,13 @@
                                 Right-click the Domain entity → <strong>Run Transform</strong> → select
                                 <code>[Utilities] To DNS Name</code>. This resolves associated DNS records:
                             </p>
+
+                            <figure class="screenshot-box">
+                                <img src="step3-transform-menu.jpg" alt="Run Transforms context menu in Maltego" />
+                                <figcaption>Figure 3: Running the <code>[Utilities] To DNS Name</code> transform.
+                                </figcaption>
+                            </figure>
+
                             <div class="code-tags">
                                 <span>blog.tryhackme.com</span>
                                 <span>help.tryhackme.com</span>
@@ -302,153 +309,33 @@
                 </div>
             </section>
 
-            <!-- Graphical Mapping SVG -->
+            <!-- Graphical Mapping -->
             <section class="section" id="graph">
-                <h2>Graphical Mapping Visualization</h2>
+                <h2>Graphical Mapping — Entity Relationship Graph</h2>
                 <p>
                     Summary of the top linked entities from the scan: <code>104.20.29.66</code> acts as the
                     central infrastructure hub (25 links), while <code>sales@tryhackme.com</code> (9 links)
                     and <code>support@tryhackme.com</code> (7 links) anchor the documentation URLs.
                 </p>
 
-                <div class="svg-wrapper">
-                    <svg viewBox="0 0 900 520" class="graph-svg" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
-                                orient="auto-start-reverse">
-                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
-                            </marker>
-                        </defs>
-
-                        <!-- Links from Top IP -->
-                        <g stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)" opacity="0.7">
-                            <line x1="450" y1="60" x2="160" y2="140" />
-                            <line x1="450" y1="60" x2="280" y2="140" />
-                            <line x1="450" y1="60" x2="400" y2="140" />
-                            <line x1="450" y1="60" x2="520" y2="140" />
-                            <line x1="450" y1="60" x2="660" y2="140" />
-                            <line x1="450" y1="60" x2="780" y2="140" />
-                            <!-- Domain to IPs & Emails -->
-                            <line x1="120" y1="280" x2="330" y2="190" stroke="#f59e0b" />
-                            <line x1="120" y1="280" x2="420" y2="190" />
-                            <line x1="120" y1="280" x2="510" y2="190" />
-                            <line x1="120" y1="280" x2="140" y2="410" stroke="#14b8a6" />
-                            <line x1="120" y1="280" x2="310" y2="410" stroke="#14b8a6" />
-                            <line x1="120" y1="280" x2="480" y2="410" stroke="#14b8a6" />
-                            <line x1="120" y1="280" x2="680" y2="410" stroke="#14b8a6" />
-                        </g>
-
-                        <!-- Top IPv4 Node -->
-                        <g transform="translate(450, 45)">
-                            <rect x="-65" y="-18" width="130" height="36" rx="6" fill="#7c2d12" stroke="#f59e0b"
-                                stroke-width="1.5" />
-                            <text x="0" y="4" text-anchor="middle" fill="#fed7aa" font-size="12"
-                                font-weight="bold">104.20.29.66</text>
-                        </g>
-
-                        <!-- DNS Row -->
-                        <g font-size="10" fill="#d1fae5" text-anchor="middle">
-                            <g transform="translate(160, 140)">
-                                <rect x="-65" y="-15" width="130" height="30" rx="5" fill="#1e293b" stroke="#475569" />
-                                <text x="0" y="4">cloudflare.net</text>
-                            </g>
-                            <g transform="translate(280, 140)">
-                                <rect x="-65" y="-15" width="130" height="30" rx="5" fill="#1e293b" stroke="#475569" />
-                                <text x="0" y="4">remote-eu.thm</text>
-                            </g>
-                            <g transform="translate(400, 140)">
-                                <rect x="-65" y="-15" width="130" height="30" rx="5" fill="#1e293b" stroke="#475569" />
-                                <text x="0" y="4">blog.tryhackme</text>
-                            </g>
-                            <g transform="translate(520, 140)">
-                                <rect x="-65" y="-15" width="130" height="30" rx="5" fill="#1e293b" stroke="#475569" />
-                                <text x="0" y="4">worker-test.thm</text>
-                            </g>
-                            <g transform="translate(660, 140)">
-                                <rect x="-65" y="-15" width="130" height="30" rx="5" fill="#1e293b" stroke="#475569" />
-                                <text x="0" y="4">prod-lb.thm</text>
-                            </g>
-                            <g transform="translate(780, 140)">
-                                <rect x="-65" y="-15" width="130" height="30" rx="5" fill="#1e293b" stroke="#475569" />
-                                <text x="0" y="4">help.tryhackme</text>
-                            </g>
-                        </g>
-
-                        <!-- Secondary IPs -->
-                        <g transform="translate(330, 190)">
-                            <rect x="-60" y="-14" width="120" height="28" rx="5" fill="#7c2d12" stroke="#fb923c" />
-                            <text x="0" y="4" text-anchor="middle" fill="#ffedd5" font-size="10">172.66.164.239</text>
-                        </g>
-                        <g transform="translate(420, 190)">
-                            <rect x="-65" y="-14" width="130" height="28" rx="5" fill="#451a03" stroke="#fb923c" />
-                            <text x="0" y="4" text-anchor="middle" fill="#ffedd5"
-                                font-size="9">2606:4700:10::6814...</text>
-                        </g>
-                        <g transform="translate(510, 190)">
-                            <rect x="-65" y="-14" width="130" height="28" rx="5" fill="#451a03" stroke="#fb923c" />
-                            <text x="0" y="4" text-anchor="middle" fill="#ffedd5"
-                                font-size="9">2606:4700:10::ac42...</text>
-                        </g>
-
-                        <!-- Central Domain Node -->
-                        <g transform="translate(120, 280)">
-                            <circle cx="0" cy="0" r="36" fill="#1e3a8a" stroke="#38bdf8" stroke-width="2" />
-                            <text x="0" y="4" text-anchor="middle" fill="#e0f2fe" font-size="10"
-                                font-weight="bold">tryhackme</text>
-                        </g>
-
-                        <!-- Email Row -->
-                        <g font-size="10" fill="#ccfbf1" text-anchor="middle">
-                            <g transform="translate(140, 410)">
-                                <rect x="-58" y="-14" width="116" height="28" rx="14" fill="#115e59" stroke="#2dd4bf" />
-                                <text x="0" y="4">hello@tryhackme</text>
-                            </g>
-                            <g transform="translate(310, 410)">
-                                <rect x="-58" y="-14" width="116" height="28" rx="14" fill="#115e59" stroke="#2dd4bf" />
-                                <text x="0" y="4">qa@tryhackme</text>
-                            </g>
-                            <g transform="translate(480, 410)">
-                                <rect x="-62" y="-14" width="124" height="28" rx="14" fill="#115e59" stroke="#2dd4bf" />
-                                <text x="0" y="4">sales@tryhackme</text>
-                            </g>
-                            <g transform="translate(680, 410)">
-                                <rect x="-65" y="-14" width="130" height="28" rx="14" fill="#115e59" stroke="#2dd4bf" />
-                                <text x="0" y="4">support@tryhackme</text>
-                            </g>
-                        </g>
-
-                        <!-- URL Leaves -->
-                        <g font-size="9" fill="#94a3b8" text-anchor="middle">
-                            <g transform="translate(140, 475)">
-                                <rect x="-55" y="-12" width="110" height="24" rx="4" fill="#0f172a" stroke="#334155" />
-                                <text x="0" y="3">Billing / Contact</text>
-                            </g>
-                            <g transform="translate(310, 475)">
-                                <rect x="-55" y="-12" width="110" height="24" rx="4" fill="#0f172a" stroke="#334155" />
-                                <text x="0" y="3">Room Review</text>
-                            </g>
-                            <g transform="translate(480, 475)">
-                                <rect x="-65" y="-12" width="130" height="24" rx="4" fill="#0f172a" stroke="#334155" />
-                                <text x="0" y="3">Pricing / Refund / Legal</text>
-                            </g>
-                            <g transform="translate(680, 475)">
-                                <rect x="-65" y="-12" width="130" height="24" rx="4" fill="#0f172a" stroke="#334155" />
-                                <text x="0" y="3">User Tokens / SSO</text>
-                            </g>
-                        </g>
-                    </svg>
-                </div>
-                <figcaption class="center-caption">
-                    Interactive-style SVG representation of the Maltego entity graph (50 entities, 50 links).
-                </figcaption>
+                <figure class="screenshot-box graph-figure">
+                    <img src="graph-full.jpg" alt="Full Maltego Entity Relationship Graph for tryhackme.com" />
+                    <figcaption>Figure 4: Full Maltego graphical link analysis graph for <code>tryhackme.com</code> (50
+                        entities, 50 links).</figcaption>
+                </figure>
             </section>
 
-            <!-- Top 10 Entities with CSS Tabs -->
+            <!-- Top 10 Entities -->
             <section class="section" id="top-entities">
                 <h2>1. Top 10 Entities</h2>
                 <p class="subtitle">Total number of entities: 50 &nbsp;|&nbsp; Total number of links: 50</p>
 
-                <div class="tabs-container">
+                <figure class="screenshot-box">
+                    <img src="top10-entities.jpg" alt="Maltego Top 10 Entities Report" />
+                    <figcaption>Figure 5: Top 10 Entities ranked by Incoming, Outgoing, and Total Links.</figcaption>
+                </figure>
+
+                <div class="tabs-container mt-15">
                     <input type="radio" name="rank-tabs" id="tab-incoming" checked />
                     <input type="radio" name="rank-tabs" id="tab-outgoing" />
                     <input type="radio" name="rank-tabs" id="tab-total" />
@@ -693,7 +580,13 @@
             <section class="section" id="entity-details">
                 <h2>3. Entity Details — IPv4 Address Hub</h2>
 
-                <div class="detail-card">
+                <figure class="screenshot-box">
+                    <img src="entity-details.jpg" alt="Maltego Entity Details for 104.20.29.66" />
+                    <figcaption>Figure 6: Entity details showing <code>104.20.29.66</code> incoming/outgoing links and
+                        <code>sales@tryhackme.com</code>.</figcaption>
+                </figure>
+
+                <div class="detail-card mt-15">
                     <div class="detail-header">
                         <span class="ip-icon">🖧</span>
                         <div>
@@ -762,7 +655,13 @@
             <section class="section" id="entities-by-type">
                 <h2>2. Entities by Type</h2>
 
-                <div class="entity-groups">
+                <figure class="screenshot-box">
+                    <img src="entities-by-type.jpg" alt="Maltego Entities by Type Report" />
+                    <figcaption>Figure 7: Entities categorized by type (DNS, Domains, Emails, IPv4, IPv6, URLs).
+                    </figcaption>
+                </figure>
+
+                <div class="entity-groups mt-15">
                     <!-- DNS Names -->
                     <div class="entity-box dns-box">
                         <h3>DNS Names (24)</h3>
@@ -856,35 +755,49 @@
                 <h2>Search Engine Results (SERP Correlation)</h2>
                 <p>Public search snippets linking Help Center articles and commercial contact emails:</p>
 
-                <div class="serp-container">
+                <figure class="screenshot-box">
+                    <img src="serp-results.jpg" alt="Search Engine Results for TryHackMe Help Center" />
+                    <figcaption>Figure 8: Search engine results linking <code>sales@tryhackme.com</code> with Help
+                        Center articles.</figcaption>
+                </figure>
+
+                <div class="serp-container mt-15">
                     <div class="serp-item">
                         <h4>TryHackMe vs Competition | TryHackMe Help Center</h4>
-                        <a href="#">https://help.tryhackme.com/en/articles/8469838-tryhackme-vs-competition</a>
+                        <a href="https://help.tryhackme.com/en/articles/8469838-tryhackme-vs-competition"
+                            target="_blank"
+                            rel="noopener">https://help.tryhackme.com/en/articles/8469838-tryhackme-vs-competition</a>
                         <p>Please contact your Customer Success Manager or Technical Support. Please contact
                             sales@tryhackme.com if you'd like to explore whether TryHackMe could be a good ...</p>
                     </div>
                     <div class="serp-item">
                         <h4>User Tokens | TryHackMe Help Center</h4>
-                        <a href="#">https://help.tryhackme.com/en/articles/6498338-user-tokens</a>
+                        <a href="https://help.tryhackme.com/en/articles/6498338-user-tokens" target="_blank"
+                            rel="noopener">https://help.tryhackme.com/en/articles/6498338-user-tokens</a>
                         <p>Please contact your Customer Success Manager or Technical Support. Please contact
                             sales@tryhackme.com if you'd like to explore whether TryHackMe could be a ...</p>
                     </div>
                     <div class="serp-item">
                         <h4>Can I Pay in My Local Currency? | TryHackMe Help Center</h4>
-                        <a href="#">https://help.tryhackme.com/en/articles/8484112-can-i-pay-in-my-local-currency</a>
+                        <a href="https://help.tryhackme.com/en/articles/8484112-can-i-pay-in-my-local-currency"
+                            target="_blank"
+                            rel="noopener">https://help.tryhackme.com/en/articles/8484112-can-i-pay-in-my-local-currency</a>
                         <p>Existing B2B or EDU customer and have questions? Please contact your Customer Success Manager
                             or Technical Support. Please contact sales@tryhackme.com if you'd ...</p>
                     </div>
                     <div class="serp-item">
                         <h4>Training content overview | TryHackMe Help Center</h4>
-                        <a href="#">https://help.tryhackme.com/en/articles/8484133-training-content-overview</a>
+                        <a href="https://help.tryhackme.com/en/articles/8484133-training-content-overview"
+                            target="_blank"
+                            rel="noopener">https://help.tryhackme.com/en/articles/8484133-training-content-overview</a>
                         <p>Existing B2B or EDU customer and have questions? Please contact your Customer Success Manager
                             or Technical Support. Please contact sales@tryhackme.com if you'd ...</p>
                     </div>
                     <div class="serp-item">
                         <h4>Cost of TryHackMe for Business / Education | TryHackMe Help Center</h4>
-                        <a
-                            href="#">https://help.tryhackme.com/en/articles/8484063-cost-of-tryhackme-for-business-education</a>
+                        <a href="https://help.tryhackme.com/en/articles/8484063-cost-of-tryhackme-for-business-education"
+                            target="_blank"
+                            rel="noopener">https://help.tryhackme.com/en/articles/8484063-cost-of-tryhackme-for-business-education</a>
                         <p>Business License. Please contact TryHackMe's Sales team (sales@tryhackme.com) for up-to-date
                             pricing, demos, or a free trial. EDU Licenses. An EDU license ...</p>
                     </div>
