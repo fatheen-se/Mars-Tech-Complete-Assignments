@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OSINT Documentation — Maltego & TryHackMe Investigation</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+        <div class="brand">
+            <span class="brand-badge">OSINT</span>
+            <span>Maltego Recon Report</span>
+        </div>
+        <label for="nav-toggle" class="menu-btn" aria-label="Toggle Navigation">☰</label>
+    </header>
+
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+
+    <div class="layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="logo-circle">M</div>
+                <div>
+                    <h1>OSINT Docs</h1>
+                    <p>Maltego 4.11.1 Case Study</p>
+                </div>
+            </div>
+
+            <nav class="nav-links">
+                <span class="nav-section">Overview</span>
+                <a href="#intro" class="active">1. OSINT Fundamentals</a>
+                <a href="#users">2. Who Uses OSINT?</a>
+                <a href="#examples">3. OSINT in Action</a>
+
+                <span class="nav-section">Hands-on Tutorial</span>
+                <a href="#maltego">4. Maltego Setup</a>
+                <a href="#steps">5. Step-by-Step Investigation</a>
+                <a href="#graph">6. Graphical Mapping</a>
+
+                <span class="nav-section">Data & Findings</span>
+                <a href="#top-entities">7. Top 10 Entities</a>
+                <a href="#entity-details">8. Entity Details (IP Hub)</a>
+                <a href="#entities-by-type">9. Entities by Type</a>
+                <a href="#serp">10. Search Engine Results</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="meta-pill">Tool: Maltego Desktop 4.11.1</div>
+                <div class="meta-pill">Target: tryhackme.com</div>
+                <div class="meta-pill">Entities: 50 | Links: 50</div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- Hero Section -->
+            <section class="hero" id="intro">
+                <div class="hero-tags">
+                    <span class="tag tag-cyan">Open-Source Intelligence</span>
+                    <span class="tag tag-green">Link Analysis</span>
+                    <span class="tag tag-amber">Digital Footprint</span>
+                </div>
+                <h1>OSINT — Open-Source Intelligence</h1>
+                <p class="lead">
+                    OSINT means collecting and gathering information from publicly available sources,
+                    such as Google, social media platforms (Facebook, WhatsApp, Telegram, Instagram),
+                    public DNS records, and help-center documentation.
+                </p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-value">50</span>
+                        <span class="stat-label">Total Entities</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">50</span>
+                        <span class="stat-label">Total Links</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">24</span>
+                        <span class="stat-label">DNS Names</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">16</span>
+                        <span class="stat-label">URLs Mapped</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Who Uses OSINT -->
+            <section class="section" id="users">
+                <h2>Who Uses OSINT?</h2>
+                <div class="cards-grid four-col">
+                    <article class="card">
+                        <div class="card-icon icon-amber">🛡️</div>
+                        <h3>National Security & Law Enforcement</h3>
+                        <p>Used for global awareness, threat assessment, and active investigations.</p>
+                    </article>
+                    <article class="card">
+                        <div class="card-icon icon-cyan">💻</div>
+                        <h3>Cybersecurity</h3>
+                        <p>To identify vulnerabilities, track malicious actors, and understand emerging threats.</p>
+                    </article>
+                    <article class="card">
+                        <div class="card-icon icon-green">📈</div>
+                        <h3>Businesses</h3>
+                        <p>For due diligence, market research, competitive analysis, and risk management.</p>
+                    </article>
+                    <article class="card">
+                        <div class="card-icon icon-purple">📰</div>
+                        <h3>Journalists & Researchers</h3>
+                        <p>To uncover stories, verify facts, and document events using public records.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Examples in Action -->
+            <section class="section" id="examples">
+                <h2>Examples of OSINT in Action</h2>
+                <div class="cards-grid three-col">
+                    <article class="card accent-border-cyan">
+                        <h3>Cybersecurity Recon</h3>
+                        <p>
+                            Finding an organization's unpatched software or leaked credentials by searching
+                            public forums and code repositories.
+                        </p>
+                    </article>
+                    <article class="card accent-border-amber">
+                        <h3>Threat Intelligence</h3>
+                        <p>
+                            Monitoring ransomware leak sites and hacker forums to understand new tactics,
+                            techniques, and procedures (TTPs).
+                        </p>
+                    </article>
+                    <article class="card accent-border-green">
+                        <h3>Background Checks</h3>
+                        <p>
+                            Gathering public social media and professional information about individuals
+                            for verification or due diligence.
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Maltego Overview -->
+            <section class="section" id="maltego">
+                <div class="section-header">
+                    <div>
+                        <span class="eyebrow">Tool Spotlight</span>
+                        <h2>1. Maltego — Graphical Link Analysis</h2>
+                    </div>
+                    <span class="version-badge">Desktop 4.11.1</span>
+                </div>
+                <p>
+                    <strong>Maltego</strong> is a data mining and relationship mapping tool. It transforms
+                    raw public data into interactive graphs for investigations. In this hands-on tutorial,
+                    we use Maltego Community Edition to map the digital footprint of
+                    <code>tryhackme.com</code>.
+                </p>
+
+                <div class="callout">
+                    <strong>Step 1: Installation & Setup</strong>
+                    <ul>
+                        <li>Download the Community Edition of Maltego from the official website
+                            (<code>maltego.com</code>).</li>
+                        <li>Create a free account during installation.</li>
+                        <li>Open Maltego and create a new graph for the investigation.</li>
+                    </ul>
+                </div>
+
+                <figure class="screenshot-box">
+                    <img src="assets/maltego-ui.png" alt="Maltego Graph Desktop 4.11.1 Interface"
+                        onerror="this.style.display='none'" />
+                    <div class="fallback-ui">
+                        <div class="ui-bar">
+                            <span>Maltego Graph (Desktop) 4.11.1</span>
+                            <span class="ui-pill">New Graph (1)</span>
+                        </div>
+                        <div class="ui-body">
+                            <div class="ui-palette">
+                                <strong>Entity Palette</strong>
+                                <span>IPv4 Address</span>
+                                <span>Conversation (Email)</span>
+                                <span>Domain</span>
+                                <span>Email Address</span>
+                                <span>Bitcoin Address</span>
+                            </div>
+                            <div class="ui-canvas">Blank Investigation Canvas</div>
+                        </div>
+                    </div>
+                    <figcaption>Figure 1: Maltego Desktop 4.11.1 workspace and Entity Palette.</figcaption>
+                </figure>
+            </section>
+
+            <!-- Step by Step -->
+            <section class="section" id="steps">
+                <h2>Step-by-Step Guide: Mapping TryHackMe's Infrastructure</h2>
+
+                <div class="timeline">
+                    <!-- Step 2 -->
+                    <div class="timeline-item">
+                        <div class="step-num">2</div>
+                        <div class="step-content">
+                            <h3>Initial Domain Analysis</h3>
+                            <p>
+                                Drag a <span class="entity-badge badge-domain">Domain</span> entity onto the canvas,
+                                double-click it, and enter <code>tryhackme.com</code>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="timeline-item">
+                        <div class="step-num">3</div>
+                        <div class="step-content">
+                            <h3>Explore DNS and Infrastructure</h3>
+                            <p>
+                                Right-click the Domain entity → <strong>Run Transform</strong> → select
+                                <code>[Utilities] To DNS Name</code>. This resolves associated DNS records:
+                            </p>
+                            <div class="code-tags">
+                                <span>blog.tryhackme.com</span>
+                                <span>help.tryhackme.com</span>
+                                <span>remote.tryhackme.com</span>
+                                <span>tryhackme.com.cdn.cloudflare.net</span>
+                                <span>worker-test.tryhackme.com</span>
+                            </div>
+                            <p class="insight">
+                                <strong>Insight:</strong> Reveals TryHackMe's use of Cloudflare for CDN/DDoS protection
+                                and separate subdomains for blogs, help centers, and remote access services.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="timeline-item">
+                        <div class="step-num">4</div>
+                        <div class="step-content">
+                            <h3>Identify IP Addresses & Geolocation</h3>
+                            <p>By transforming DNS names to IP addresses, we uncover two Cloudflare proxy IPv4
+                                addresses:</p>
+                            <div class="code-tags">
+                                <span class="ip-tag">104.20.29.66</span>
+                                <span class="ip-tag">172.66.164.239</span>
+                                <span class="ip-tag">2606:4700:10::6814:1d42</span>
+                                <span class="ip-tag">2606:4700:10::ac42:a4ef</span>
+                            </div>
+                            <p class="insight">
+                                <strong>Insight:</strong> Confirms the use of reverse proxy services (Cloudflare)
+                                to protect origin servers.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="timeline-item">
+                        <div class="step-num">5</div>
+                        <div class="step-content">
+                            <h3>Extract Email Addresses & Contact Information</h3>
+                            <p>Maltego uncovers organizational email addresses from help articles and legal pages:</p>
+                            <div class="code-tags">
+                                <span class="email-tag">sales@tryhackme.com</span>
+                                <span class="email-tag">support@tryhackme.com</span>
+                                <span class="email-tag">hello@tryhackme.com</span>
+                                <span class="email-tag">qa@tryhackme.com</span>
+                                <span class="email-tag">stuxnet@tryhackme.com</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 6 -->
+                    <div class="timeline-item">
+                        <div class="step-num">6</div>
+                        <div class="step-content">
+                            <h3>Map Related URLs and Help Resources</h3>
+                            <p>Extracted URLs from help center and legal documentation include:</p>
+                            <ul class="url-list">
+                                <li><code>https://help.tryhackme.com/en/articles/6498338-user-tokens</code></li>
+                                <li><code>https://tryhackme.com/pricing</code></li>
+                                <li><code>https://help.tryhackme.com/en/articles/8469856-legal-compliance-requirements</code>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Step 7 -->
+                    <div class="timeline-item">
+                        <div class="step-num">7</div>
+                        <div class="step-content">
+                            <h3>Visualize Relationships with Entity Graphs</h3>
+                            <p>
+                                Maltego renders a multi-tiered tree connecting the domain, IPs, DNS records,
+                                email addresses, and documentation URLs.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Graphical Mapping SVG -->
+            <section class="section" id="graph">
+                <h2>Graphical Mapping Visualization</h2>
+                <p>
+                    Summary of the top linked entities from the scan: <code>104.20.29.66</code> acts as the
+                    central infrastructure hub (25 links), while <code>sales@tryhackme.com</code> (9 links)
+                    and <code>support@tryhackme.com</code> (7 links) anchor the documentation URLs.
+                </p>
+
+                <div class="svg-wrapper">
+                    <svg viewBox="0 0 900 520" class="graph-svg" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
+                                orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+                            </marker>
+                        </defs>
+
+                        <!-- Links from Top IP -->
+                        <g stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)" opacity="0.7">
+                            <line x1="450" y1="60" x2="160" y2="140" />
+                            <line x1="450" y1="60" x2="280" y2="140" />
+                            <line x1="450" y1="60" x2="400" y2="140" />
+                            <line x1="450" y1="60" x2="520" y2="140" />
+                            <line x1="450" y1="60" x2="660" y2="140" />
+                            <line x1="450" y1="60" x2="780" y2="140" />
+                            <!-- Domain to IPs & Emails -->
+                            <line x1="120" y1="280" x2="330" y2="190" stroke="#f59e0b" />
+                            <line x1="120" y1="280" x2="420" y2="190" />
+                            <line x1="120" y1="280" x2="510" y2="190" />
+                            <line x1="120" y1="280" x2="140" y2="410" stroke="#14b8a6" />
+                            <line x1="120" y1="280" x2="310" y2="410" stroke="#14b8a6" />
+                            <line x1="120" y1="280" x2="480" y2="410" stroke="#14b8a6" />
+                            <line x1="120" y1="280" x2="680" y2="410" stroke="#14b8a6" />
+                        </g>
+
+                        <!-- Top IPv4 Node -->
+                        <g transform="translate(450, 45)">
+                            <rect x="-65" y="-18" width="130" height="36" rx="6" fill="#7c2d12" stroke="#f59e0b"
+                                stroke-width="1.5" />
+                            <text x="0" y="4" text-anchor="middle" fill="#fed7aa" font-size="12"
+                                font-weight="bold">104.20.29.66</text>
+                        </g>
+
+                        <!-- DNS Row -->
+                        <g font-size="10" fill="#d1fae5" text-anchor="middle">
+                            <g transform="translate(160, 140)">
+                                <rect x="-65" y="-15" width="130" height="30" rx="5" fill="#1e293b" stroke="#475569" />
+                                <text x="0" y="4">cloudflare.net</text>
+                            </g>
+                            <g transform="translate(280, 140)">
+                                <rect x="-65" y="-15" width="130" height="30" rx="5" fill="#1e293b" stroke="#475569" />
+                                <text x="0" y="4">remote-eu.thm</text>
+                            </g>
+                            <g transform="translate(400, 140)">
+                                <rect x="-65" y="-15" width="130" height="30" rx="5" fill="#1e293b" stroke="#475569" />
+                                <text x="0" y="4">blog.tryhackme</text>
+                            </g>
+                            <g transform="translate(520, 140)">
+                                <rect x="-65" y="-15" width="130" height="30" rx="5" fill="#1e293b" stroke="#475569" />
+                                <text x="0" y="4">worker-test.thm</text>
+                            </g>
+                            <g transform="translate(660, 140)">
+                                <rect x="-65" y="-15" width="130" height="30" rx="5" fill="#1e293b" stroke="#475569" />
+                                <text x="0" y="4">prod-lb.thm</text>
+                            </g>
+                            <g transform="translate(780, 140)">
+                                <rect x="-65" y="-15" width="130" height="30" rx="5" fill="#1e293b" stroke="#475569" />
+                                <text x="0" y="4">help.tryhackme</text>
+                            </g>
+                        </g>
+
+                        <!-- Secondary IPs -->
+                        <g transform="translate(330, 190)">
+                            <rect x="-60" y="-14" width="120" height="28" rx="5" fill="#7c2d12" stroke="#fb923c" />
+                            <text x="0" y="4" text-anchor="middle" fill="#ffedd5" font-size="10">172.66.164.239</text>
+                        </g>
+                        <g transform="translate(420, 190)">
+                            <rect x="-65" y="-14" width="130" height="28" rx="5" fill="#451a03" stroke="#fb923c" />
+                            <text x="0" y="4" text-anchor="middle" fill="#ffedd5"
+                                font-size="9">2606:4700:10::6814...</text>
+                        </g>
+                        <g transform="translate(510, 190)">
+                            <rect x="-65" y="-14" width="130" height="28" rx="5" fill="#451a03" stroke="#fb923c" />
+                            <text x="0" y="4" text-anchor="middle" fill="#ffedd5"
+                                font-size="9">2606:4700:10::ac42...</text>
+                        </g>
+
+                        <!-- Central Domain Node -->
+                        <g transform="translate(120, 280)">
+                            <circle cx="0" cy="0" r="36" fill="#1e3a8a" stroke="#38bdf8" stroke-width="2" />
+                            <text x="0" y="4" text-anchor="middle" fill="#e0f2fe" font-size="10"
+                                font-weight="bold">tryhackme</text>
+                        </g>
+
+                        <!-- Email Row -->
+                        <g font-size="10" fill="#ccfbf1" text-anchor="middle">
+                            <g transform="translate(140, 410)">
+                                <rect x="-58" y="-14" width="116" height="28" rx="14" fill="#115e59" stroke="#2dd4bf" />
+                                <text x="0" y="4">hello@tryhackme</text>
+                            </g>
+                            <g transform="translate(310, 410)">
+                                <rect x="-58" y="-14" width="116" height="28" rx="14" fill="#115e59" stroke="#2dd4bf" />
+                                <text x="0" y="4">qa@tryhackme</text>
+                            </g>
+                            <g transform="translate(480, 410)">
+                                <rect x="-62" y="-14" width="124" height="28" rx="14" fill="#115e59" stroke="#2dd4bf" />
+                                <text x="0" y="4">sales@tryhackme</text>
+                            </g>
+                            <g transform="translate(680, 410)">
+                                <rect x="-65" y="-14" width="130" height="28" rx="14" fill="#115e59" stroke="#2dd4bf" />
+                                <text x="0" y="4">support@tryhackme</text>
+                            </g>
+                        </g>
+
+                        <!-- URL Leaves -->
+                        <g font-size="9" fill="#94a3b8" text-anchor="middle">
+                            <g transform="translate(140, 475)">
+                                <rect x="-55" y="-12" width="110" height="24" rx="4" fill="#0f172a" stroke="#334155" />
+                                <text x="0" y="3">Billing / Contact</text>
+                            </g>
+                            <g transform="translate(310, 475)">
+                                <rect x="-55" y="-12" width="110" height="24" rx="4" fill="#0f172a" stroke="#334155" />
+                                <text x="0" y="3">Room Review</text>
+                            </g>
+                            <g transform="translate(480, 475)">
+                                <rect x="-65" y="-12" width="130" height="24" rx="4" fill="#0f172a" stroke="#334155" />
+                                <text x="0" y="3">Pricing / Refund / Legal</text>
+                            </g>
+                            <g transform="translate(680, 475)">
+                                <rect x="-65" y="-12" width="130" height="24" rx="4" fill="#0f172a" stroke="#334155" />
+                                <text x="0" y="3">User Tokens / SSO</text>
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+                <figcaption class="center-caption">
+                    Interactive-style SVG representation of the Maltego entity graph (50 entities, 50 links).
+                </figcaption>
+            </section>
+
+            <!-- Top 10 Entities with CSS Tabs -->
+            <section class="section" id="top-entities">
+                <h2>1. Top 10 Entities</h2>
+                <p class="subtitle">Total number of entities: 50 &nbsp;|&nbsp; Total number of links: 50</p>
+
+                <div class="tabs-container">
+                    <input type="radio" name="rank-tabs" id="tab-incoming" checked />
+                    <input type="radio" name="rank-tabs" id="tab-outgoing" />
+                    <input type="radio" name="rank-tabs" id="tab-total" />
+
+                    <div class="tab-labels">
+                        <label for="tab-incoming">Ranked by Incoming Links</label>
+                        <label for="tab-outgoing">Ranked by Outgoing Links</label>
+                        <label for="tab-total">Ranked by Total Links</label>
+                    </div>
+
+                    <!-- Incoming Panel -->
+                    <div class="tab-panel panel-incoming">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Type</th>
+                                    <th>Value</th>
+                                    <th>Incoming Links</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td><span class="type-pill dns">DNS Name</span></td>
+                                    <td>www.mara-kitchen.com.cdn.cloudflare.net</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td><span class="type-pill dns">DNS Name</span></td>
+                                    <td>homologacao.cosmospro.com.br</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td><span class="type-pill dns">DNS Name</span></td>
+                                    <td>tryhackme.com.cdn.cloudflare.net</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td><span class="type-pill dns">DNS Name</span></td>
+                                    <td>remote-us-west.tryhackme.com</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td><span class="type-pill url">URL</span></td>
+                                    <td>User Tokens | TryHackMe Help Center</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td><span class="type-pill url">URL</span></td>
+                                    <td>TryHackMe | Pricing</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td>7</td>
+                                    <td><span class="type-pill url">URL</span></td>
+                                    <td>Where Do I Go To Discuss a Billing Issue with THM Support?</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td>8</td>
+                                    <td><span class="type-pill ip">IPv4 Address</span></td>
+                                    <td>104.20.29.66</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td>9</td>
+                                    <td><span class="type-pill dns">DNS Name</span></td>
+                                    <td>keychain.planesense.com</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td>10</td>
+                                    <td><span class="type-pill url">URL</span></td>
+                                    <td>Training content overview | TryHackMe Help Center</td>
+                                    <td>1</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Outgoing Panel -->
+                    <div class="tab-panel panel-outgoing">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Type</th>
+                                    <th>Value</th>
+                                    <th>Outgoing Links</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td><span class="type-pill ip">IPv4 Address</span></td>
+                                    <td>104.20.29.66</td>
+                                    <td>24</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td><span class="type-pill email">Email Address</span></td>
+                                    <td>sales@tryhackme.com</td>
+                                    <td>8</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td><span class="type-pill email">Email Address</span></td>
+                                    <td>support@tryhackme.com</td>
+                                    <td>6</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td><span class="type-pill domain">Domain</span></td>
+                                    <td>tryhackme.com</td>
+                                    <td>5</td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td><span class="type-pill dns">DNS Name</span></td>
+                                    <td>tryhackme.com</td>
+                                    <td>5</td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td><span class="type-pill email">Email Address</span></td>
+                                    <td>qa@tryhackme.com</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td>7</td>
+                                    <td><span class="type-pill email">Email Address</span></td>
+                                    <td>hello@tryhackme.com</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td>8</td>
+                                    <td><span class="type-pill dns">DNS Name</span></td>
+                                    <td>www.mara-kitchen.com.cdn.cloudflare.net</td>
+                                    <td>0</td>
+                                </tr>
+                                <tr>
+                                    <td>9</td>
+                                    <td><span class="type-pill dns">DNS Name</span></td>
+                                    <td>homologacao.cosmospro.com.br</td>
+                                    <td>0</td>
+                                </tr>
+                                <tr>
+                                    <td>10</td>
+                                    <td><span class="type-pill dns">DNS Name</span></td>
+                                    <td>tryhackme.com.cdn.cloudflare.net</td>
+                                    <td>0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Total Panel -->
+                    <div class="tab-panel panel-total">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Type</th>
+                                    <th>Value</th>
+                                    <th>Total Links</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td><span class="type-pill ip">IPv4 Address</span></td>
+                                    <td>104.20.29.66</td>
+                                    <td><strong>25</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td><span class="type-pill email">Email Address</span></td>
+                                    <td>sales@tryhackme.com</td>
+                                    <td><strong>9</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td><span class="type-pill email">Email Address</span></td>
+                                    <td>support@tryhackme.com</td>
+                                    <td><strong>7</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td><span class="type-pill domain">Domain</span></td>
+                                    <td>tryhackme.com</td>
+                                    <td><strong>6</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td><span class="type-pill dns">DNS Name</span></td>
+                                    <td>tryhackme.com</td>
+                                    <td><strong>6</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td><span class="type-pill email">Email Address</span></td>
+                                    <td>qa@tryhackme.com</td>
+                                    <td><strong>2</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>7</td>
+                                    <td><span class="type-pill email">Email Address</span></td>
+                                    <td>hello@tryhackme.com</td>
+                                    <td><strong>2</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>8</td>
+                                    <td><span class="type-pill dns">DNS Name</span></td>
+                                    <td>www.mara-kitchen.com.cdn.cloudflare.net</td>
+                                    <td><strong>1</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>9</td>
+                                    <td><span class="type-pill dns">DNS Name</span></td>
+                                    <td>homologacao.cosmospro.com.br</td>
+                                    <td><strong>1</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>10</td>
+                                    <td><span class="type-pill dns">DNS Name</span></td>
+                                    <td>tryhackme.com.cdn.cloudflare.net</td>
+                                    <td><strong>1</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Entity Details Section -->
+            <section class="section" id="entity-details">
+                <h2>3. Entity Details — IPv4 Address Hub</h2>
+
+                <div class="detail-card">
+                    <div class="detail-header">
+                        <span class="ip-icon">🖧</span>
+                        <div>
+                            <span class="detail-type">IPv4 Address</span>
+                            <h3>104.20.29.66</h3>
+                        </div>
+                    </div>
+
+                    <div class="detail-meta">
+                        <div><span>Weight</span><strong>50</strong></div>
+                        <div><span>IP Address</span><strong>104.20.29.66</strong></div>
+                        <div><span>Internal</span><strong>false</strong></div>
+                    </div>
+
+                    <div class="detail-links">
+                        <div class="link-group incoming-group">
+                            <h4>Incoming (1)</h4>
+                            <ul>
+                                <li><span class="type-pill dns">DNS Name</span> tryhackme.com</li>
+                            </ul>
+                        </div>
+
+                        <div class="link-group outgoing-group">
+                            <h4>Outgoing (24)</h4>
+                            <ul class="two-col-list">
+                                <li><span class="type-pill dns">DNS Name</span> blog.tryhackme.com</li>
+                                <li><span class="type-pill dns">DNS Name</span> contracts.planesense.com</li>
+                                <li><span class="type-pill dns">DNS Name</span> crewroom.planesense.com</li>
+                                <li><span class="type-pill dns">DNS Name</span> fusion.planesense.com</li>
+                                <li><span class="type-pill dns">DNS Name</span> guacaworker.tryhackme.com</li>
+                                <li><span class="type-pill dns">DNS Name</span> help.tryhackme.com</li>
+                                <li><span class="type-pill dns">DNS Name</span> homologacao.cosmospro.com.br</li>
+                                <li><span class="type-pill dns">DNS Name</span> insights-proxy-worker.tryhackme.com</li>
+                                <li><span class="type-pill dns">DNS Name</span> keychain.planesense.com</li>
+                                <li><span class="type-pill dns">DNS Name</span> mara-kitchen.com.cdn.cloudflare.net</li>
+                                <li><span class="type-pill dns">DNS Name</span> prod-load-balancer.tryhackme.com</li>
+                                <li><span class="type-pill dns">DNS Name</span> proxymaps.percy.zone</li>
+                                <li><span class="type-pill dns">DNS Name</span> react.tryhackme.com</li>
+                                <li><span class="type-pill dns">DNS Name</span> remote-eu.tryhackme.com</li>
+                                <li><span class="type-pill dns">DNS Name</span> remote-us-west.tryhackme.com</li>
+                                <li><span class="type-pill dns">DNS Name</span> remote.tryhackme.com</li>
+                                <li><span class="type-pill dns">DNS Name</span> render-cache.percy.zone</li>
+                                <li><span class="type-pill dns">DNS Name</span> resources-dev.percy.zone</li>
+                                <li><span class="type-pill dns">DNS Name</span> resources.percy.zone</li>
+                                <li><span class="type-pill dns">DNS Name</span> tryhackme.com</li>
+                                <li><span class="type-pill dns">DNS Name</span> tryhackme.com.cdn.cloudflare.net</li>
+                                <li><span class="type-pill dns">DNS Name</span> worker-test.tryhackme.com</li>
+                                <li><span class="type-pill dns">DNS Name</span> www.mara-kitchen.com.cdn.cloudflare.net
+                                </li>
+                                <li><span class="type-pill dns">DNS Name</span> xcp.planesense.com</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="email-spotlight">
+                    <span class="email-at">@</span>
+                    <div>
+                        <span class="detail-type">Email Address</span>
+                        <h4>sales@tryhackme.com</h4>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Entities by Type -->
+            <section class="section" id="entities-by-type">
+                <h2>2. Entities by Type</h2>
+
+                <div class="entity-groups">
+                    <!-- DNS Names -->
+                    <div class="entity-box dns-box">
+                        <h3>DNS Names (24)</h3>
+                        <ul class="two-col-list">
+                            <li>blog.tryhackme.com</li>
+                            <li>contracts.planesense.com</li>
+                            <li>crewroom.planesense.com</li>
+                            <li>fusion.planesense.com</li>
+                            <li>guacaworker.tryhackme.com</li>
+                            <li>help.tryhackme.com</li>
+                            <li>homologacao.cosmospro.com.br</li>
+                            <li>insights-proxy-worker.tryhackme.com</li>
+                            <li>keychain.planesense.com</li>
+                            <li>mara-kitchen.com.cdn.cloudflare.net</li>
+                            <li>prod-load-balancer.tryhackme.com</li>
+                            <li>proxymaps.percy.zone</li>
+                            <li>react.tryhackme.com</li>
+                            <li>remote-eu.tryhackme.com</li>
+                            <li>remote-us-west.tryhackme.com</li>
+                            <li>remote.tryhackme.com</li>
+                            <li>render-cache.percy.zone</li>
+                            <li>resources-dev.percy.zone</li>
+                            <li>resources.percy.zone</li>
+                            <li>tryhackme.com</li>
+                            <li>tryhackme.com.cdn.cloudflare.net</li>
+                            <li>worker-test.tryhackme.com</li>
+                            <li>www.mara-kitchen.com.cdn.cloudflare.net</li>
+                            <li>xcp.planesense.com</li>
+                        </ul>
+                    </div>
+
+                    <!-- Domains -->
+                    <div class="entity-box domain-box">
+                        <h3>Domains (1)</h3>
+                        <p><code>tryhackme.com</code></p>
+                    </div>
+
+                    <!-- Email Addresses -->
+                    <div class="entity-box email-box">
+                        <h3>Email Addresses (5)</h3>
+                        <ul class="two-col-list">
+                            <li>hello@tryhackme.com</li>
+                            <li>qa@tryhackme.com</li>
+                            <li>sales@tryhackme.com</li>
+                            <li>stuxnet@tryhackme.com</li>
+                            <li>support@tryhackme.com</li>
+                        </ul>
+                    </div>
+
+                    <!-- IPv4 & IPv6 -->
+                    <div class="entity-box ip-box">
+                        <h3>IPv4 Addresses (2)</h3>
+                        <ul class="two-col-list">
+                            <li>104.20.29.66</li>
+                            <li>172.66.164.239</li>
+                        </ul>
+                        <h3 class="mt-1">IPv6 Addresses (2)</h3>
+                        <ul class="two-col-list">
+                            <li>2606:4700:10::6814:1d42</li>
+                            <li>2606:4700:10::ac42:a4ef</li>
+                        </ul>
+                    </div>
+
+                    <!-- URLs -->
+                    <div class="entity-box url-box">
+                        <h3>URLs (16)</h3>
+                        <ul class="two-col-list">
+                            <li>Bespoke Content | TryHackMe Help Center</li>
+                            <li>Can I Pay in My Local Currency? | TryHackMe Help Center</li>
+                            <li>Cancelling Your Subscription | TryHackMe Help Center</li>
+                            <li>Configuring Single Sign-On (SSO) for your Organisation ...</li>
+                            <li>Cost of TryHackMe for Business / Education | TryHackMe Help Center</li>
+                            <li>How to Verify as a Student Without a Student Email | TryHackMe ...</li>
+                            <li>Legal &amp; Compliance Requirements | TryHackMe Help Center</li>
+                            <li>Privacy policy - TryHackMe</li>
+                            <li>Refund Policy | TryHackMe Help Center</li>
+                            <li>Terms of use - TryHackMe</li>
+                            <li>The Room Review Process | TryHackMe Help Center</li>
+                            <li>Training content overview | TryHackMe Help Center</li>
+                            <li>TryHackMe vs Competition | TryHackMe Help Center</li>
+                            <li>TryHackMe | Pricing</li>
+                            <li>User Tokens | TryHackMe Help Center</li>
+                            <li>Where Do I Go To Discuss a Billing Issue with THM Support?</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Search Engine Results -->
+            <section class="section" id="serp">
+                <h2>Search Engine Results (SERP Correlation)</h2>
+                <p>Public search snippets linking Help Center articles and commercial contact emails:</p>
+
+                <div class="serp-container">
+                    <div class="serp-item">
+                        <h4>TryHackMe vs Competition | TryHackMe Help Center</h4>
+                        <a href="#">https://help.tryhackme.com/en/articles/8469838-tryhackme-vs-competition</a>
+                        <p>Please contact your Customer Success Manager or Technical Support. Please contact
+                            sales@tryhackme.com if you'd like to explore whether TryHackMe could be a good ...</p>
+                    </div>
+                    <div class="serp-item">
+                        <h4>User Tokens | TryHackMe Help Center</h4>
+                        <a href="#">https://help.tryhackme.com/en/articles/6498338-user-tokens</a>
+                        <p>Please contact your Customer Success Manager or Technical Support. Please contact
+                            sales@tryhackme.com if you'd like to explore whether TryHackMe could be a ...</p>
+                    </div>
+                    <div class="serp-item">
+                        <h4>Can I Pay in My Local Currency? | TryHackMe Help Center</h4>
+                        <a href="#">https://help.tryhackme.com/en/articles/8484112-can-i-pay-in-my-local-currency</a>
+                        <p>Existing B2B or EDU customer and have questions? Please contact your Customer Success Manager
+                            or Technical Support. Please contact sales@tryhackme.com if you'd ...</p>
+                    </div>
+                    <div class="serp-item">
+                        <h4>Training content overview | TryHackMe Help Center</h4>
+                        <a href="#">https://help.tryhackme.com/en/articles/8484133-training-content-overview</a>
+                        <p>Existing B2B or EDU customer and have questions? Please contact your Customer Success Manager
+                            or Technical Support. Please contact sales@tryhackme.com if you'd ...</p>
+                    </div>
+                    <div class="serp-item">
+                        <h4>Cost of TryHackMe for Business / Education | TryHackMe Help Center</h4>
+                        <a
+                            href="#">https://help.tryhackme.com/en/articles/8484063-cost-of-tryhackme-for-business-education</a>
+                        <p>Business License. Please contact TryHackMe's Sales team (sales@tryhackme.com) for up-to-date
+                            pricing, demos, or a free trial. EDU Licenses. An EDU license ...</p>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <p>OSINT Documentation &bull; Maltego Graph Desktop 4.11.1 Case Study &bull; TryHackMe Footprint
+                    Analysis</p>
+            </footer>
+        </main>
+    </div>
+</body>
+
+</html>
