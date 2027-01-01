@@ -1,0 +1,128 @@
+:root {
+    --leaf-dark: #065f46;
+    --leaf: #16a34a;
+    --leaf-soft: #dcfce7;
+    --leaf-bg: #f0fdf4;
+}
+
+body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+.gradient-background {
+    background: linear-gradient(300deg, #0f766e, #16a34a, #a3e635);
+    background-size: 180% 180%;
+    animation: gradient-animation 18s ease infinite;
+}
+
+@keyframes gradient-animation {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.brand-mark {
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
+.badge-soft {
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #fff;
+    padding: 0.55rem 0.9rem;
+    font-weight: 600;
+}
+
+.hero-img {
+    max-height: 460px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 2rem;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+
+.feature-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 1.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(6, 95, 70, 0.12);
+}
+
+.feature-icon {
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    border-radius: 1rem;
+    background: var(--leaf-soft);
+    font-size: 1.75rem;
+}
+
+.bg-soft {
+    background: var(--leaf-bg);
+}
+
+.avatar {
+    width: 72px;
+    height: 72px;
+    margin-inline: auto;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--leaf-soft);
+    font-size: 2rem;
+}
+
+.pricing-card {
+    border: 1px solid #e5e7eb;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pricing-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(6, 95, 70, 0.12);
+}
+
+.pricing-card--featured {
+    background: linear-gradient(160deg, #065f46, #16a34a);
+    color: #fff;
+    border: none;
+    transform: scale(1.02);
+}
+
+.pricing-card--featured:hover {
+    transform: scale(1.03) translateY(-4px);
+}
+
+.pricing-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+
+.footer-link {
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+}
+
+.footer-link:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.nav-link:hover {
+    text-decoration: underline;
+}
