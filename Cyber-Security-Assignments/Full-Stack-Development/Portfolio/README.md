@@ -1,5 +1,4 @@
 <div align="center">
-  <img src="./public/favicon.ico" alt="Logo" width="80" height="80">
   <h1 align="center">Fatheen Nizam | Portfolio</h1>
 
   <p align="center">
