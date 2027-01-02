@@ -3,11 +3,11 @@
 Cyber Security Assignment 02 — Network Traffic Analysis with Wireshark.
 
 **Author:** M. N. Fatheen (0037)
-**Tool used:** Wireshark 4.6.9 (TShark)
+**Tool used:** Wireshark 4.6.9
 
 ## About
 
-This project analyzes real network packet captures (pcaps) using Wireshark. It covers TCP connection setup and teardown, DNS lookups and reverse DNS, HTTP requests and responses, and optional anomaly cases such as TCP on port 53, a TELNET session, an HTTP image request, and cleartext command shells.
+This project analyzes network packet captures (pcaps) using Wireshark. It covers TCP connection setup and teardown, DNS lookups and reverse DNS, HTTP requests and responses, and optional anomaly cases such as TCP on port 53, a TELNET session, an HTTP image request, and cleartext command shells.
 
 ## Folder layout
 
@@ -22,7 +22,7 @@ Network_Traffic_Analysis_Wireshark/
 │   ├── dns-icmp.pcapng.gz
 │   ├── dns-remoteshell.pcap
 │   └── http.cap
-└── screenshots/                  # 8 genuine Wireshark screenshots
+└── screenshots/                  # 8 Wireshark screenshots
     ├── wireshark_tcp_loaded.png
     ├── wireshark_tcp_filter.png
     ├── wireshark_dns_filter.png
